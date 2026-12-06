@@ -1,0 +1,23 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ur5_pkg
+    relative_path: urdf/my_robot.xacro
+  srdf:
+    relative_path: config/ur5.srdf
+  package_settings:
+    author_name: todo
+    author_email: todo@todo.com
+    generated_timestamp: 1794154255
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position

@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="sort_world">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <ground_plane>
+      <material>Gazebo/Grey</material>
+    </ground_plane>
+
+    <gravity>0 0 0</gravity>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <model name="checkerboard">
+      <pose>-0.68 0 2.0 0 0 0</pose>
+      <static>false</static>
+        <link name="checkerboard">
+          <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
+          <inertial>
+            <mass>0.01</mass>
+            <inertia>
+              <ixx>0.083</ixx>
+              <ixy>0.0</ixy>
+              <ixz>0.0</ixz>
+              <iyy>0.083</iyy>
+              <iyz>0.0</iyz>
+              <izz>0.083</izz>
+            </inertia>
+          </inertial>
+          <collision name="collision">
+            <geometry>
+              <box>
+                <size>0.16 0.14 0.005</size>
+              </box>
+            </geometry>
+          </collision>
+
+          <!-- ===== j=0 (y=0.00) ===== -->
+          <visual name="sqr00"><pose>0.00 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr01"><pose>0.02 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr02"><pose>0.04 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr03"><pose>0.06 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr04"><pose>0.08 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr05"><pose>0.10 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr06"><pose>0.12 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr07"><pose>0.14 0.00 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=1 (y=0.02) ===== -->
+          <visual name="sqr10"><pose>0.00 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr11"><pose>0.02 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr12"><pose>0.04 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr13"><pose>0.06 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr14"><pose>0.08 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr15"><pose>0.10 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr16"><pose>0.12 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr17"><pose>0.14 0.02 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=2 (y=0.04) ===== -->
+          <visual name="sqr20"><pose>0.00 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr21"><pose>0.02 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr22"><pose>0.04 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr23"><pose>0.06 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr24"><pose>0.08 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr25"><pose>0.10 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr26"><pose>0.12 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr27"><pose>0.14 0.04 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=3 (y=0.06) ===== -->
+          <visual name="sqr30"><pose>0.00 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr31"><pose>0.02 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr32"><pose>0.04 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr33"><pose>0.06 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr34"><pose>0.08 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr35"><pose>0.10 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr36"><pose>0.12 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr37"><pose>0.14 0.06 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=4 (y=0.08) ===== -->
+          <visual name="sqr40"><pose>0.00 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr41"><pose>0.02 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr42"><pose>0.04 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr43"><pose>0.06 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr44"><pose>0.08 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr45"><pose>0.10 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr46"><pose>0.12 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr47"><pose>0.14 0.08 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=5 (y=0.10) ===== -->
+          <visual name="sqr50"><pose>0.00 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr51"><pose>0.02 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr52"><pose>0.04 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr53"><pose>0.06 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr54"><pose>0.08 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr55"><pose>0.10 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr56"><pose>0.12 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr57"><pose>0.14 0.10 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+          <!-- ===== j=6 (y=0.12) ===== -->
+          <visual name="sqr60"><pose>0.00 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr61"><pose>0.02 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr62"><pose>0.04 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr63"><pose>0.06 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr64"><pose>0.08 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr65"><pose>0.10 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr66"><pose>0.12 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+          <visual name="sqr67"><pose>0.14 0.12 0.0 0 0 0</pose><geometry><box><size>0.02 0.02 0.005</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 0</emissive></material></visual>
+
+        </link>
+    </model>
+  
+
+
+
+
+
+
+
+
+
+
+
+    <!-- gazebo ros 通信插件 -->
+    <plugin filename="libgazebo_ros_api_plugin.so" name="gazebo_ros">
+      <ros>
+        <namespace>/</namespace>
+        <parameter name="use_sim_time">true</parameter>
+      </ros>
+    </plugin>
+  </world>
+</sdf>

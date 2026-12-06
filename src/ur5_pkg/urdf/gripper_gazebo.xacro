@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <gazebo reference="gripper_base_link">
+        <material>Gazebo/Orange</material>
+    </gazebo>
+
+    <gazebo reference="gripper_left_finger_link">
+        <material>Gazebo/Yellow</material>
+        <mu1>2.0</mu1>   <!-- 静摩擦系数 -->
+        <mu2>1.5</mu2>   <!-- 动摩擦系数 -->
+        <kp>100000.0</kp>     <!-- 刚度（可选，提高接触刚度可减少穿透） -->
+        <kd>10.0</kd>     <!-- 阻尼（可选） -->
+    </gazebo>
+
+    <gazebo reference="gripper_right_finger_link">
+        <material>Gazebo/Yellow</material>
+        <mu1>2.0</mu1>   <!-- 静摩擦系数 -->
+        <mu2>1.5</mu2>   <!-- 动摩擦系数 -->
+        <kp>100000.0</kp>     <!-- 刚度（可选，提高接触刚度可减少穿透） -->
+        <kd>10.0</kd>     <!-- 阻尼（可选） -->
+    </gazebo>
+
+    
+</robot>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <gazebo reference="base_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="shoulder_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="upper_arm_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="elbow_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="forearm_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="wrist_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="hand_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+</robot>
