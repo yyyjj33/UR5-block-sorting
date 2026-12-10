@@ -83,7 +83,7 @@
     </model>
 
     <model name="Block_B_2">
-      <pose>-0.78 -0.30 0.93 0 0 0</pose>  <!-- x y z r p y，放在桌面上方 -->
+      <pose>-0.78 -0.30 0.91 0 0 0</pose>  <!-- x y z r p y，放在桌面上方 -->
       <static>false</static>
       <link name="box_link">
         <inertial>

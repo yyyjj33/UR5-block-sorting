@@ -20,6 +20,7 @@ class ColorDetector(Node):
         super().__init__("color_detector")
         self.image_sub= self.create_subscription(Image,"/camera/image_raw",self.ImageSubCallback,10)
         self.pose_pub = self.create_publisher(Blocks, '/color_coordinates', 10)
+        self.depth_image_sub = self.create_subscription(Image,"/camera/depth/image_raw",self.DepthImageSubCallback,10)
 
         self.bridge = CvBridge()
 
@@ -31,8 +32,23 @@ class ColorDetector(Node):
         self.fy = 878.634#586.707#585.756
         self.cx = 480#318.727#320.5
         self.cy = 240#159.003#160.5
+        self.depth_arr=None
+        self.depth_ecoding_ok =False
+
+    def DepthImageSubCallback(self,msg):
+        if msg.encoding != "32FC1":
+                    self.get_logger().error("不是 32FC1！")
+                    self.depth_ecoding_ok =False
+                    return
+        self.depth_ecoding_ok =True
+        arr = np.frombuffer(msg.data,dtype=np.float32).reshape(msg.height,msg.width)
+        self.depth_arr = arr
 
     def ImageSubCallback(self,msg):
+        if self.depth_arr is None or not self.depth_ecoding_ok:
+            self.get_logger().warn("还没有收到有效深度图，跳过")
+            return 
+
         ### convert ros img(RGB) to opencv (BGR) 
         try:
             frame = self.bridge.imgmsg_to_cv2(msg, "bgr8")
@@ -74,12 +90,15 @@ class ColorDetector(Node):
                                 cv2.FONT_HERSHEY_SIMPLEX,0.6, (0,0,0),1)
 
                     ###convert pixel -> camera frame
-                    Z = 1.90
-                    W = w*(Z/self.fx)
+                    d = self.depth_arr[cy_pix,cx_pix]
+                    if d <= 0.0 or np.isnan(d):
+                        self.get_logger().warn(f"u={cx_pix},v={cy_pix} 深度无效，跳过")
+                        continue
+                    W = w*(d/self.fx)
 
-                    faker_Z=Z-(W/2-0.02)
-                    X = (cx_pix-self.cx)*faker_Z/self.fx
-                    Y = (cy_pix-self.cy)*faker_Z/self.fy
+                    Z = d + W/2
+                    X = (cx_pix-self.cx)*d/self.fx
+                    Y = (cy_pix-self.cy)*d/self.fy
                     
 
                     try:
