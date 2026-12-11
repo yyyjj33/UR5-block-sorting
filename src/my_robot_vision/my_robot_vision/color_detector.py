@@ -3,6 +3,7 @@ from rclpy.node import Node
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
 from cv_bridge import CvBridge
+from message_filters import Subscriber,TimeSynchronizer,ApproximateTimeSynchronizer
 
 import cv2
 import numpy as np
@@ -18,9 +19,15 @@ from ur5_interfaces.msg import Blocks
 class ColorDetector(Node):
     def __init__(self):
         super().__init__("color_detector")
-        self.image_sub= self.create_subscription(Image,"/camera/image_raw",self.ImageSubCallback,10)
         self.pose_pub = self.create_publisher(Blocks, '/color_coordinates', 10)
-        self.depth_image_sub = self.create_subscription(Image,"/camera/depth/image_raw",self.DepthImageSubCallback,10)
+        self.image_suber = Subscriber(self,Image,"/camera/image_raw")
+        self.depth_image_suber = Subscriber(self,Image,"/camera/depth/image_raw")
+        self.sync = ApproximateTimeSynchronizer(
+            [self.image_suber,self.depth_image_suber],
+            queue_size=5,
+            slop=0.05
+        )
+        self.sync.registerCallback(self.SyncCallback)
 
         self.bridge = CvBridge()
 
@@ -35,23 +42,22 @@ class ColorDetector(Node):
         self.depth_arr=None
         self.depth_ecoding_ok =False
 
-    def DepthImageSubCallback(self,msg):
-        if msg.encoding != "32FC1":
+    def SyncCallback(self,rgb_msg,depth_msg):
+        if depth_msg.encoding != "32FC1":
                     self.get_logger().error("不是 32FC1！")
                     self.depth_ecoding_ok =False
                     return
         self.depth_ecoding_ok =True
-        arr = np.frombuffer(msg.data,dtype=np.float32).reshape(msg.height,msg.width)
+        arr = np.frombuffer(depth_msg.data,dtype=np.float32).reshape(depth_msg.height,depth_msg.width)
         self.depth_arr = arr
 
-    def ImageSubCallback(self,msg):
         if self.depth_arr is None or not self.depth_ecoding_ok:
             self.get_logger().warn("还没有收到有效深度图，跳过")
             return 
 
         ### convert ros img(RGB) to opencv (BGR) 
         try:
-            frame = self.bridge.imgmsg_to_cv2(msg, "bgr8")
+            frame = self.bridge.imgmsg_to_cv2(rgb_msg, "bgr8")
         except Exception as e:
             self.get_logger().error(f"failed to convert img:{e}")
             return

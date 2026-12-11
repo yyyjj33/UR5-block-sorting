@@ -274,26 +274,6 @@ private:
         double z = target.z;
         double width = target.w;
 
-        //std::string data = msg.data;
-        // std::vector<std::string> parts;
-        // std::stringstream ss(data);
-        // std::string item;
-        // while(std::getline(ss,item,',')){
-        //     parts.push_back(item);
-        // }
-        // if(parts.size()!=5){
-        //     RCLCPP_WARN(node_->get_logger(), "Invalid format: %s", data.c_str());
-        //     return;
-        // }
-        // std::string color = parts[0];
-        // double x = std::stod(parts[1]);
-        // double y = std::stod(parts[2]);
-        // double z = std::stod(parts[3]);
-        // double width = std::stod(parts[4]);
-        // if(color != target_color_){
-        //         RCLCPP_DEBUG(node_->get_logger(), "Ignored color: %s", color.c_str());
-        //         return;
-        // }
         RCLCPP_INFO(node_->get_logger(), "Target color detected! locate at (%.3f, %.3f, %.3f),width:%.3f", x,y,z,width);
         task_running_ = true;
         std::thread([this, x, y, z,color,width,block_nums]()
@@ -331,10 +311,10 @@ private:
         CartesianPath_Z(0.20);
 
         //action6
-        goToPoseTarget(0.65,0.6+color_place_mp[color].y,0.28,3.14,0.0,0.0);
+        goToPoseTarget(0.65,0.6+color_place_mp[color].y,z,3.14,0.0,0.0);
 
         //action7
-        CartesianPath_Z(-0.1+color_place_mp[color].z);
+        CartesianPath_Z(-0.2+color_place_mp[color].z);
         color_place_mp[color].z+=width;
         //action8
         openGripper();
