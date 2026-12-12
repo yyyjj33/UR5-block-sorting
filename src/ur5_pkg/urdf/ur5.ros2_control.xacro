@@ -67,7 +67,7 @@
 
         <gazebo>
             <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-                <parameters>/home/yu/ur5_ws/install/my_robot_moveit_config/share/my_robot_moveit_config/config/ros2_controllers.yaml</parameters>
+                <parameters>$(find ur5_pkg)/urdf/ros2_controllers.yaml</parameters>
             </plugin>
         </gazebo>
 
