@@ -14,7 +14,7 @@ find_package(ur5_interfaces)
 find_package(std_msgs REQUIRED)
 
 add_executable(test_moveit src/test_move.cpp)
-add_executable(commander_template src/commander_template)
+add_executable(commander_template src/commander_template.cpp)
 ament_target_dependencies(commander_template rclcpp moveit_ros_planning_interface example_interfaces ur5_interfaces std_msgs)
 ament_target_dependencies(test_moveit rclcpp moveit_ros_planning_interface)
 
