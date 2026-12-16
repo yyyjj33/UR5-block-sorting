@@ -8,6 +8,10 @@
 ![MoveIt](https://img.shields.io/badge/MoveIt-2-0066CC)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8?logo=opencv&logoColor=white)
 
+## 演示视频
+
+[Bilibili：UR5 机械臂视觉分拣抓取演示](https://www.bilibili.com/video/BV17bmDzVE1c/)
+
 ## 项目简介
 
 本项目在 Gazebo 中搭建 UR5 六轴机械臂、二指夹爪、RGB-D 相机和色块分拣场景，完成从视觉感知、目标定位、运动规划到抓取放置的完整闭环。
