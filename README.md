@@ -41,29 +41,21 @@
 
 ## 系统架构
 
+
 ```mermaid
 flowchart LR
-    subgraph SIM["Gazebo 仿真环境"]
-        CAM["RGB-D 相机"]
-        ROBOT["UR5 机械臂 + 二指夹爪"]
-        BLOCK["红 / 绿 / 蓝色块"]
-    end
-
-    subgraph PERCEPTION["视觉感知"]
-        RGB["/camera/image_raw"]
-        DEPTH["/camera/depth/image_raw"]
-        DETECTOR["color_detector<br/>HSV + 轮廓 + 深度定位"]
-        CALIB["hand_to_eye.py<br/>棋盘格 + solvePnP + Tsai"]
-        MATRIX["ur5_hand_to_eye_calibration.json<br/>T_cam2base"]
-    end
-
-    subgraph CONTROL["规划与控制"]
-        COMMANDER["commander_template"]
-        MOVEIT["MoveIt 2 / move_group"]
-        ARM["arm_controller"]
-        GRIPPER["gripper_controller"]
-        BROADCASTER["joint_state_broadcaster"]
-    end
+    CAM["Gazebo RGB-D 相机"]
+    ROBOT["UR5 机械臂与二指夹爪"]
+    RGB["/camera/image_raw"]
+    DEPTH["/camera/depth/image_raw"]
+    DETECTOR["color_detector：HSV 分割、轮廓检测与深度定位"]
+    CALIB["hand_to_eye.py：棋盘格、solvePnP 与 Tsai 标定"]
+    MATRIX["ur5_hand_to_eye_calibration.json：T_cam2base"]
+    COMMANDER["commander_template"]
+    MOVEIT["MoveIt 2 / move_group"]
+    ARM["arm_controller"]
+    GRIPPER["gripper_controller"]
+    BROADCASTER["joint_state_broadcaster"]
 
     CAM --> RGB
     CAM --> DEPTH
@@ -71,14 +63,14 @@ flowchart LR
     DEPTH --> DETECTOR
     CALIB --> MATRIX
     MATRIX --> DETECTOR
-    DETECTOR -->|"/color_coordinates"| COMMANDER
+    DETECTOR -->|color_coordinates| COMMANDER
     COMMANDER --> MOVEIT
     MOVEIT --> ARM
     MOVEIT --> GRIPPER
     ARM --> ROBOT
     GRIPPER --> ROBOT
     ROBOT --> BROADCASTER
-    BROADCASTER -->|"/joint_states"| MOVEIT
+    BROADCASTER -->|joint_states| MOVEIT
 ```
 
 ## 工作流程
