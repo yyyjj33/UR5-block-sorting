@@ -29,7 +29,7 @@
 
     <include file="$(find-pkg-share my_robot_moveit_config)/launch/move_group.launch.py"/>
 
-
-    <node pkg="rviz2" exec="rviz2" output="screen" 
-          args="-d $(var rviz_config_path)"/>
+    <include file="$(find-pkg-share my_robot_moveit_config)/launch/moveit_rviz.launch.py"/>
+    <!-- <node pkg="rviz2" exec="rviz2" output="screen" 
+          args="-d $(var rviz_config_path)"/> -->
 </launch>

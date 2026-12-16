@@ -193,5 +193,23 @@
         <origin xyz="0 0 0.02" rpy="0 0 0"/>
     </joint>
 
+    <link name="checkerboard">
+        <visual name="checkerboard_visual">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="file://$(find ur5_pkg)/ur5/visual/checkerboard.dae"/>
+            </geometry>
+        </visual>
+        <xacro:box_inertia m="0.01" x="0.16" y="0.14" z="0.005"
+                            o_xyz="0 0 0" o_rpy="0 0 0"/>
+    </link>
+
+    <joint name="board_joint" type="fixed">
+        <parent link="tool_link"/>
+        <child link="checkerboard"/>
+        <origin xyz="0 0 0.30" rpy="0 1.57 0"/>
+    </joint>
+
+
    
 </robot>

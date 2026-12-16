@@ -15,6 +15,10 @@ import tf2_ros
 from ur5_interfaces.msg import Block
 from ur5_interfaces.msg import Blocks
 
+import json
+from pathlib import Path
+from ament_index_python.packages import get_package_share_directory
+
 
 class ColorDetector(Node):
     def __init__(self):
@@ -31,8 +35,28 @@ class ColorDetector(Node):
 
         self.bridge = CvBridge()
 
-        self.tf_buffer = tf2_ros.Buffer()
-        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer,self)
+        calibration_path = (
+            Path(get_package_share_directory("my_robot_vision"))
+            / "config"
+            / "ur5_hand_to_eye_calibration.json"
+        )
+        
+        with calibration_path.open("r", encoding="utf-8") as file:
+            calibration = json.load(file)
+
+        self.T_cam2base = np.asarray(
+            calibration["T_cam2base"],
+            dtype=float
+        )
+
+        if self.T_cam2base.shape != (4, 4):
+            raise RuntimeError(
+                f"T_cam2base 尺寸错误：{self.T_cam2base.shape}"
+            )
+
+        self.get_logger().info(
+            f"已加载手眼标定矩阵：{calibration_path}"
+        )
 
         ##camera_info
         self.fx = 878.634#586.689#585.756
@@ -108,32 +132,11 @@ class ColorDetector(Node):
                     
 
                     try:
-                        t = self.tf_buffer.lookup_transform(
-                            "base_link",
-                            "camera_link_optical",
-                            rclpy.time.Time(),
-                            timeout = Duration(seconds=1.0))
-
-                        trans = np.array([
-                            t.transform.translation.x,
-                            t.transform.translation.y,
-                            t.transform.translation.z
-                        ])
-                        
-                        rot = [
-                            t.transform.rotation.x,
-                            t.transform.rotation.y,
-                            t.transform.rotation.z,
-                            t.transform.rotation.w
-                        ]
-                        
-                        # Create 4x4 transformation matrix
-                        T = tf_transformations.quaternion_matrix(rot)
-                        T[:3, 3] = trans
-
-                        # Transform point from camera frame to base frame
-                        pt_cam = np.array([X, Y, Z, 1.0])
-                        pt_base = T @ pt_cam
+                        pt_cam = np.array(
+                            [X, Y, Z, 1.0],
+                            dtype=float
+                        )
+                        pt_base = self.T_cam2base @ pt_cam
 
                         # Adjust X coordinate for blue and green(because fallen down influence)
                         #if color_id == "B":
@@ -156,10 +159,6 @@ class ColorDetector(Node):
                         #self.pose_pub.publish(String(data=msg_str))
                         #self.get_logger().info(msg_str)
                         
-                    except (tf2_ros.LookupException, 
-                            tf2_ros.ConnectivityException, 
-                            tf2_ros.ExtrapolationException) as e:
-                        self.get_logger().warn(f"TF lookup failed: {e}")
                     except Exception as e:
                         self.get_logger().error(f"Unexpected error in TF transform: {e}")
 

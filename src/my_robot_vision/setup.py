@@ -10,6 +10,10 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (
+            'share/' + package_name + '/config',
+            ['config/ur5_hand_to_eye_calibration.json'],
+        ),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -25,7 +29,8 @@ setup(
     entry_points={
         'console_scripts': [
             'color_detector= my_robot_vision.color_detector:main',
-            'calib_info = my_robot_vision.calib_info_pub:main'
+            'hand_to_eye = my_robot_vision.hand_to_eye:main',
+            'check_anwser = my_robot_vision.check_anwser:main',
         ],
     },
 )

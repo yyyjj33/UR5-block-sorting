@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <contributor>
+      <authoring_tool>Codex</authoring_tool>
+    </contributor>
+    <created>2026-12-15T00:00:00Z</created>
+    <modified>2026-12-15T00:00:00Z</modified>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+
+  <library_images>
+    <image id="checkerboard-image" name="checkerboard-image">
+      <init_from>checkerboard.png</init_from>
+    </image>
+  </library_images>
+
+  <library_effects>
+    <effect id="checkerboard-effect">
+      <profile_COMMON>
+        <newparam sid="checkerboard-surface">
+          <surface type="2D">
+            <init_from>checkerboard-image</init_from>
+          </surface>
+        </newparam>
+        <newparam sid="checkerboard-sampler">
+          <sampler2D>
+            <source>checkerboard-surface</source>
+            <minfilter>LINEAR</minfilter>
+            <magfilter>LINEAR</magfilter>
+            <wrap_s>CLAMP</wrap_s>
+            <wrap_t>CLAMP</wrap_t>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <lambert>
+            <ambient>
+              <color>1 1 1 1</color>
+            </ambient>
+            <diffuse>
+              <texture texture="checkerboard-sampler" texcoord="UV0"/>
+            </diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+
+    <effect id="checkerboard-edge-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <ambient>
+              <color>0.8 0.8 0.8 1</color>
+            </ambient>
+            <diffuse>
+              <color>0.8 0.8 0.8 1</color>
+            </diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+
+  <library_materials>
+    <material id="checkerboard-material" name="checkerboard-material">
+      <instance_effect url="#checkerboard-effect"/>
+    </material>
+    <material id="checkerboard-edge-material" name="checkerboard-edge-material">
+      <instance_effect url="#checkerboard-edge-effect"/>
+    </material>
+  </library_materials>
+
+  <library_geometries>
+    <geometry id="checkerboard-top-geometry" name="checkerboard-top">
+      <mesh>
+        <source id="checkerboard-top-positions">
+          <float_array id="checkerboard-top-positions-array" count="12">
+            -0.08 -0.07  0.0025
+             0.08 -0.07  0.0025
+             0.08  0.07  0.0025
+            -0.08  0.07  0.0025
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-top-positions-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="checkerboard-top-normals">
+          <float_array id="checkerboard-top-normals-array" count="3">0 0 1</float_array>
+          <technique_common>
+            <accessor source="#checkerboard-top-normals-array" count="1" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="checkerboard-top-uv">
+          <float_array id="checkerboard-top-uv-array" count="8">
+            0 0  1 0  1 1  0 1
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-top-uv-array" count="4" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="checkerboard-top-vertices">
+          <input semantic="POSITION" source="#checkerboard-top-positions"/>
+        </vertices>
+        <triangles material="checkerboard-material" count="2">
+          <input semantic="VERTEX" source="#checkerboard-top-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#checkerboard-top-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#checkerboard-top-uv" offset="2" set="0"/>
+          <p>
+            0 0 0  1 0 1  2 0 2
+            0 0 0  2 0 2  3 0 3
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+
+    <geometry id="checkerboard-bottom-geometry" name="checkerboard-bottom">
+      <mesh>
+        <source id="checkerboard-bottom-positions">
+          <float_array id="checkerboard-bottom-positions-array" count="12">
+            -0.08 -0.07 -0.0025
+             0.08 -0.07 -0.0025
+             0.08  0.07 -0.0025
+            -0.08  0.07 -0.0025
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-bottom-positions-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="checkerboard-bottom-normals">
+          <float_array id="checkerboard-bottom-normals-array" count="3">0 0 -1</float_array>
+          <technique_common>
+            <accessor source="#checkerboard-bottom-normals-array" count="1" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="checkerboard-bottom-uv">
+          <float_array id="checkerboard-bottom-uv-array" count="8">
+            1 0  0 0  0 1  1 1
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-bottom-uv-array" count="4" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="checkerboard-bottom-vertices">
+          <input semantic="POSITION" source="#checkerboard-bottom-positions"/>
+        </vertices>
+        <triangles material="checkerboard-material" count="2">
+          <input semantic="VERTEX" source="#checkerboard-bottom-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#checkerboard-bottom-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#checkerboard-bottom-uv" offset="2" set="0"/>
+          <p>
+            0 0 0  2 0 2  1 0 1
+            0 0 0  3 0 3  2 0 2
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+
+    <geometry id="checkerboard-sides-geometry" name="checkerboard-sides">
+      <mesh>
+        <source id="checkerboard-sides-positions">
+          <float_array id="checkerboard-sides-positions-array" count="48">
+            -0.08 -0.07 -0.0025
+             0.08 -0.07 -0.0025
+             0.08 -0.07  0.0025
+            -0.08 -0.07  0.0025
+
+            -0.08  0.07 -0.0025
+             0.08  0.07 -0.0025
+             0.08  0.07  0.0025
+            -0.08  0.07  0.0025
+
+            -0.08 -0.07 -0.0025
+            -0.08  0.07 -0.0025
+            -0.08  0.07  0.0025
+            -0.08 -0.07  0.0025
+
+             0.08 -0.07 -0.0025
+             0.08  0.07 -0.0025
+             0.08  0.07  0.0025
+             0.08 -0.07  0.0025
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-sides-positions-array" count="16" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="checkerboard-sides-normals">
+          <float_array id="checkerboard-sides-normals-array" count="12">
+             0 -1  0
+             0  1  0
+            -1  0  0
+             1  0  0
+          </float_array>
+          <technique_common>
+            <accessor source="#checkerboard-sides-normals-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="checkerboard-sides-vertices">
+          <input semantic="POSITION" source="#checkerboard-sides-positions"/>
+        </vertices>
+        <triangles material="checkerboard-edge-material" count="8">
+          <input semantic="VERTEX" source="#checkerboard-sides-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#checkerboard-sides-normals" offset="1"/>
+          <p>
+             0 0   1 0   2 0
+             0 0   2 0   3 0
+             4 1   6 1   5 1
+             4 1   7 1   6 1
+             8 2  10 2   9 2
+             8 2  11 2  10 2
+            12 3  13 3  14 3
+            12 3  14 3  15 3
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="checkerboard-node" name="checkerboard">
+        <instance_geometry url="#checkerboard-top-geometry">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="checkerboard-material" target="#checkerboard-material">
+                <bind_vertex_input semantic="UV0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+        <instance_geometry url="#checkerboard-bottom-geometry">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="checkerboard-material" target="#checkerboard-material">
+                <bind_vertex_input semantic="UV0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+        <instance_geometry url="#checkerboard-sides-geometry">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="checkerboard-edge-material" target="#checkerboard-edge-material"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

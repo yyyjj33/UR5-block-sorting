@@ -16,6 +16,7 @@
   <depend>opencv_python</depend>
   <depend>ur5_interfaces</depend>
   <depend>camera_info_manager</depend>
+  <exec_depend>ament_index_python</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

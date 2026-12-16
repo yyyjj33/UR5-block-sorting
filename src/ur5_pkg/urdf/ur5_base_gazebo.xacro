@@ -28,4 +28,8 @@
         <material>Gazebo/Grey</material>
     </gazebo>
 
+    <gazebo reference="board_joint">
+        <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
 </robot>
